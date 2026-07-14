@@ -1,0 +1,44 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-widht, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+    <div class="app">
+
+        <header class="app_header">
+            <h1>Lista de Compras</h1>
+            <span class="Contador_itens" id="Contador_itens">0 itens</span>
+        </header>
+
+        <main class="app_main">
+
+        <section class="estado_vazio" id="estado_vazio">
+            <div class="carrinho"></div>
+                <img src="Carrinho.png" alt="Icone de carrinho de compras">
+                <h2>Nenhum item na lista ainda</h2>
+                <p>Toque em "+ Adicionar item" para começar</p>
+        </section>
+
+        <ul class="lista_itens" id="lista_itens" style="display: none">
+
+        </ul>
+
+        <div class="acoes_app">
+            <button class="adicionar_itens" id="adicionar_itens">
+                <span>+</span> Adicionar itens
+            </button>
+            <button class="editar_lista" id="editar_lista">
+                <span></span> Editar lista
+            </button>
+        </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
