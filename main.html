@@ -17,8 +17,9 @@
         <main class="app_main">
 
         <section class="estado_vazio" id="estado_vazio">
-            <div class="carrinho"></div>
+            <div class="carrinho">
                 <img src="Carrinho.png" alt="Icone de carrinho de compras">
+            </div>
                 <h2>Nenhum item na lista ainda</h2>
                 <p>Toque em "+ Adicionar item" para começar</p>
         </section>
@@ -28,10 +29,10 @@
         </ul>
 
         <div class="acoes_app">
-            <button class="adicionar_itens" id="adicionar_itens">
+            <button class="botao adicionar_itens" id="adicionar_itens">
                 <span>+</span> Adicionar itens
             </button>
-            <button class="editar_lista" id="editar_lista">
+            <button class="botao editar_lista" id="editar_lista">
                 <span></span> Editar lista
             </button>
         </div>
@@ -39,6 +40,32 @@
         </main>
 
     </div>
+    <div class="modal" id="modal_adicionar_itens">
+        <div class="modal_aba">
+            <div class="modal_cabecalho">
+                <h2>Adicionar Itens</h2>
+                <button class="botao_fechar" id="botao_fechar">&times;</button>
+            </div>
+
+            <form class="formulario" id="formulario_itens">
+                <div class="itens_inputs">
+                    <label for="nome_item">NOME DO ITEM</label>
+                    <input type="text" id="nome_item" placeholder="Ex: Leite integral" required>
+                </div>
+
+                <div class="itens_inputs">
+                    <label for="quantidade_item">QUANTIDADE (OPCIONAL)</label>
+                    <input type="text" id="quantidade_item" placeholder="Ex: 2 unidades, 500g ..." required>
+                </div>
+
+                <div class="acoes_itens">
+                    <button type="button" class="cancelar" id="botao_cancelar">Cancelar</button>
+                    <button type="submit" class="Adicionar" id="botao_adicionar">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script_dom.js"></script>
 
 </body>
 </html>

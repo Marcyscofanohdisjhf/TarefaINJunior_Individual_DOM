@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #988eff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    background-color: #896dff;
+    height: 600px;
+    width: 100%;
+    height: 100px;
+    border-bottom-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    color: black;
+    position: relative;
+}
+
+.app_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+}
+
+.app_header h1 {
+    font-size: 40px;
+    font-family: Georgia;
+}
+
+.Contador_itens {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.Contador_itens:hover {
+    background-color: white;
+    color: #896dff;
+    cursor: pointer;
+}
+
+.app_main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    margin-top: 50px;
+}
+
+.estado_vazio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.carrinho {
+    margin-bottom: 15px;
+}
+
+.carrinho img{
+    width: 160px;
+    height: 150px;
+    display: block;
+    margin: 0 auto;
+    border: 5px solid #896dff;
+}
+
+.estado_vazio h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.estado_vazio p {
+    font-size: 20px;
+    color: whitesmoke;
+    margin-bottom: 10px;
+}
+
+.lista_itens {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    max-height: 250px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.acoes_app {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.botao {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-family: SansSerif;
+    font-size: 20px;
+    color: #896dff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.botao:hover {
+    filter: brightness(1.1);
+}
+
+.botao:active {
+    transform: scale(0.97);
+}
+
+.adicionar_itens {
+    background-color: #896dff;
+    color: white;
+}
+
+.editar_lista {
+    background-color: #896dff;
+    color: white;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal_aba {
+    background-color: #c7b9ff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeInModal 0.3s ease;
+}
+
+.modal_cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 24px 0;
+}
+
+.modal_cabecalho h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+}
+
+.botao_fechar {
+    background-color: #c7b9ff;
+    border: none;
+    color: black;
+    height: 36px;
+    width: 36px;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.botao_fechar:hover {
+    background-color: #988eff;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.itens_inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.itens_inputs label {
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+    letter-spacing: 1px;
+}
+
+.itens_inputs input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid black;
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: whitesmoke;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.itens_inputs input::placeholder {
+    color: black;
+}
+
+.itens_inputs input:focus {
+    border-color: black;
+}
+
+.acoes_itens {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.acoes_itens button {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.acoes_itens button:active {
+    transform: scale(0.97);
+}
+
+.cancelar {
+    background-color: #988eff;
+    color: white;
+}
+
+.cancelar:hover {
+    background-color: #896dff;
+}
+
+.Adicionar {
+    background-color: #988eff;
+    color: white;
+}
+
+.Adicionar:hover {
+    background-color: #896dff;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item-lista-visual {
+    background-color: #c7b9ff;
+    color: black;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 85%;
+    max-width: 600px;
+    margin: 0 auto;
+    transition: transform 0.2s ease;
+}
+.item-lista-visual:hover {
+    transform: scale(0.97);
+}
+
+.item-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ponto-decorativo {
+    width: 8px;
+    height: 8px;
+    background-color: #896dff;
+    border-radius: 50%;
+}
+
+.item-nome-texto {
+    flex-grow: 1;
+}
+
+.item-badge-qtd {
+    padding : 4x 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.botao_deletar {
+    background-color: red;
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botao_deletar:hover {
+    background-color: darkred;
+    transform: scale(1.1);
+}
+
+.botao_deletar:active {
+    transform: scale(0.9);
+}
